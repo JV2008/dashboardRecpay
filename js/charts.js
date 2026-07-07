@@ -11,9 +11,11 @@ const chartsModule = (function () {
   let timelineChart, hourlyChart, weekdayChart;
   let brushStartPx = null;
 
-  const PRIMARY = '#4F3DF0';
-  const DANGER = '#E11D48';
-  const MUTED = '#B9B7DA';
+  const PRIMARY = '#3174C3'; // Série Principal
+  const SECONDARY = '#F17322'; // Série Secundária
+  const SERIE_3 = '#4A82C7'; // Série 3
+  const SERIE_4 = '#FDC441'; // Série 4
+  const MUTED = '#64748B'; // Slate Médio
 
   function fmtDatePt(iso) {
     const [y, m, d] = iso.split('-');
@@ -36,13 +38,13 @@ const chartsModule = (function () {
         {
           label: 'Transações negadas (qtd)',
           data: timeSeries.map((d) => d.qtdFraude),
-          borderColor: DANGER, backgroundColor: 'transparent',
+          borderColor: SECONDARY, backgroundColor: 'transparent',
           borderWidth: 1.4, pointRadius: 0, tension: 0.25, yAxisID: 'y',
         },
         {
           label: 'Taxa de fraude (%)',
           data: timeSeries.map((d) => +(d.taxaFraude * 100).toFixed(2)),
-          borderColor: '#F59E0B', backgroundColor: 'transparent',
+          borderColor: SERIE_4, backgroundColor: 'transparent',
           borderWidth: 1.2, pointRadius: 0, tension: 0.25, yAxisID: 'y1', borderDash: [3, 3],
         },
       ],
@@ -137,7 +139,7 @@ const chartsModule = (function () {
       labels: hourly.map((h) => h.hour),
       datasets: [{
         label: 'Negada', data: hourly.map((h) => h.qtdFraude),
-        borderColor: PRIMARY, backgroundColor: 'rgba(79,61,240,0.10)', fill: true, tension: 0.35, pointRadius: 0,
+        borderColor: PRIMARY, backgroundColor: 'rgba(49,116,195,0.10)', fill: true, tension: 0.35, pointRadius: 0,
       }],
     };
     if (hourlyChart) { hourlyChart.data = data; hourlyChart.update(); return; }
@@ -160,7 +162,7 @@ const chartsModule = (function () {
       labels: weekday.map((w) => w.day),
       datasets: [{
         label: 'Transações negadas', data: weekday.map((w) => w.qtdFraude),
-        borderColor: DANGER, backgroundColor: 'rgba(225,29,72,0.08)', fill: true, tension: 0.3, pointRadius: 2,
+        borderColor: SECONDARY, backgroundColor: 'rgba(241,115,34,0.08)', fill: true, tension: 0.3, pointRadius: 2,
       }],
     };
     if (weekdayChart) { weekdayChart.data = data; weekdayChart.update(); return; }
